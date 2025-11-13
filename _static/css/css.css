@@ -1,0 +1,221 @@
+
+.instructions-box {
+  border: 1px solid #ccc; /* Light gray border */
+  padding: 16px;          /* Adds space inside the box */
+  border-radius: 8px;     /* Rounds the corners */
+  background-color: #f9f9f9; /* Light background color */
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow */
+}
+
+.instructions-title {
+  font-weight: bold;
+  margin-bottom: 8px; /* Space between the title and buttons */
+  color: #333; /* Darker color for emphasis */
+}
+
+.Instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Aligns items to the start of the container */
+  gap: 8px; /* Adds space between buttons */
+}
+
+.attention-box {
+  border: 2px solid lightblue; /* Light blue border */
+  padding: 12px; /* Space inside the border */
+  border-radius: 5px; /* Optional: rounded corners */
+  background-color: #E0F7FA; /* Even lighter blue background */
+  margin-top: 8px; /* Space above the box */
+}
+
+
+
+.slider-range-labels{
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #aaa;
+}
+.slider-range-labels .label.bold-label {
+  font-weight: bold;
+  color: black; /* Change the text color for better visibility */
+}
+
+.label{
+  box-sizing: content-box;
+  flex: 0 1 200px; /* Adjust 200px to your desired width */
+}
+
+.label-percentage{
+  box-sizing: content-box;
+  flex: 0 0 0px; /* Adjust 200px to your desired width */
+}
+
+
+.slider-question{
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.slider-parent{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.slider-container {
+  text-align: center; /* Center-align the contents horizontally */
+  display: inline-block; /* Display as inline-block to make it as wide as its contents */
+  padding: 11px; /* Add padding for the box */
+  margin: 5px; /* Add some margins around the box */
+  border: 1px solid #000; /* Add a 1px black border for the box */
+  border-radius: 5px; /* Add rounded corners to the box */
+}
+
+.ban-container {
+  display: inline-block; /* Display as inline-block to make it as wide as its contents */
+  text-align: center; /* Center-align the contents horizontally */
+  padding: 1px; /* Add padding for the box */
+  
+}
+
+.centered {
+  text-align: center; /* Center-align the contents horizontally within the centered div */
+}
+
+.hidden{
+  display:none;
+}
+
+.show {
+  display: block;
+}
+
+.alert-move-sliders{
+  flex-direction: column;
+  justify-content: center; /* Center vertically */
+  align-items: center; /* Center horizontally */
+  font-size: 20px;
+  font-weight: bold;
+  color: red;
+  font-weight: bold;
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+.percentage_answer_box{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+
+
+
+
+/* Below are template css */
+.Continue-button {
+  /* Add your otree next button styles here */
+  background-color: #007BFF;
+  color: #FFFFFF;
+  border: none;
+  padding: 8px 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.buttons-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body {font-family: Arial, Helvetica, sans-serif;}
+
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* The Close Button */
+.close {
+  color: red;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+ /* Modal Header */
+.modal-header {
+  padding: 2px 16px;
+  background-color: #5cb85c;
+  color: white;
+}
+
+/* Modal Body */
+.modal-body {padding: 2px 16px;}
+
+
+/* Modal Content */
+.modal-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #888;
+  width: 75%;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+  animation-name: animatetop;
+  animation-duration: 0.4s
+}
+
+/* Add Animation */
+@keyframes animatetop {
+  from {top: -300px; opacity: 0}
+  to {top: 0; opacity: 1}
+}
+
+.myBtn{
+    color: red;
+    cursor: pointer;
+}

@@ -1,0 +1,115 @@
+{{ block title }}
+ Part II.Imagined health and price (Page 2/7)
+{{ endblock }}
+
+{{ block content }}
+<link rel="stylesheet" href="{{static 'css/css.css'}}">
+<link rel="stylesheet" href="{{static 'css/modal.css'}}">
+<script type="text/javascript" src="{{ static 'js/Scripts.js' }}"></script>
+<script type="text/javascript" src="{{ static 'js/Script_modal.js' }}"></script>
+
+
+<p>
+    If you want to review the "Kidney transplant" scenario, please click on the button at the bottom of the screen.
+</p>
+
+<br><br>
+
+<br>
+<div id="alert-move-sliders_2" class="alert-move-sliders" style="display: none;">
+    Please enter only a number larger than 0, for example 1000. Do not include any characters ($, €, etc.) or letters.
+</div>
+
+{{ formfield 'kidney_imagined_price'}}
+
+<div id="error-message" style="display: none; color: red;"></div>
+
+
+<div id="alert-move-sliders" class="alert-move-sliders" style="display: none;">
+    To continue, you must answer all questions.
+</div>
+
+
+<div style='display:none;'>
+    {{ formfield 'kidney_imagined_health'}}
+</div>
+
+
+
+
+
+
+<div>
+    <div class="slider-parent">
+        <div class="slider-container"> 
+            <label class="slider-question" for="imagined_health">{{Slider_labels.health}}</label>
+            <br>
+            <div class="slider-range-labels">
+                <div class="label">Very healthy</div>
+                <div class="label">Somewhat healthy</div>
+                <div class="label">Moderately healthy</div>
+                <div class="label">Neutral</div>
+                <div class="label">Moderately unhealthy</div>
+                <div class="label">Somewhat unhealthy</div>
+                <div class="label">Very unhealthy</div>
+            </div>
+            <input type="range" id="imagined_health" min="-10" max="10" value="0" step="1" class="form-range" oninput="sliderChange(imagined_health)"> 
+        </div>
+    </div>
+</div>
+
+    
+
+
+    <br><br>
+
+    <br><br>
+    <div class="buttons-container">
+        <div class="instructions-box">
+            <p class="instructions-title">Instruction Buttons</p> 
+            <div class="Instructions">
+                <a id="myBtn" onclick="open_modal(1)"  class="otree-btn-next btn btn-primary">Instructions</a>
+                <a id="myBtn" onclick="open_modal(2)"  class="otree-btn-next btn btn-primary">Kidney transplant</a>                
+            </div>
+        </div>         
+        <button id="submit_button" type="button" onclick="next_button_2()"  class="otree-btn-next btn btn-primary">Next</button>
+    </div>
+
+
+    <div style="display:none;">
+        <button id='true_next_button'>True button</button>
+    </div>
+    
+    <div id="myModal1" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+              <h2>Instructions</h2>
+              <span class="close" onclick="span_click(1)">&times;</span>
+            </div>
+          <p style="padding: 0px">
+         {{include C.Instructions_path}}
+          </p>
+        </div>
+    </div>
+
+    <div id="myModal2" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+              <h2>Kidney transplant</h2>
+              <span class="close" onclick="span_click(2)">&times;</span>
+            </div>
+          <p style="padding: 0px">
+            <div class="attention-box">
+                <div style="text-align: center;">
+                    <h5>Background: {{vignette_name}}</h5>
+                </div>
+                {{Vignette_text}}
+            </div>
+          </p>
+        </div>
+    </div>
+
+    <br><br>
+{{ endblock }}
+
+

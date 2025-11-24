@@ -15,7 +15,6 @@ class CommonConstants(BaseConstants):
     Base_payment_usd = 3.15
     
     # Prolific links:
-    #TODO: adjust the links below
     Completion_redirect = "https://app.prolific.com/submissions/complete?cc=CCNA4C97" 
     Failure_redirect = "https://app.prolific.com/submissions/complete?cc=CSTFIICD" 
     

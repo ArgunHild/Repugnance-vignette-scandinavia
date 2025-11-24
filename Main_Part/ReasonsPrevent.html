@@ -1,12 +1,28 @@
 {{ block title }}
-Part II. Reasons.
 {{ endblock }}
 
 {{ block content }}
 <link rel="stylesheet" href="{{static 'css/css.css'}}">
+<link rel="stylesheet" href="{{static 'css/css_extra.css'}}">
 <link rel="stylesheet" href="{{static 'css/modal.css'}}">
 <script type="text/javascript" src="{{ static 'js/Scripts.js' }}"></script>
 <script type="text/javascript" src="{{ static 'js/Script_modal.js' }}"></script>
+<script type="text/javascript" src="{{ static 'js/data_quality.js' }}"></script>
+
+
+<div class="content-box box-info">
+  <div class="section-header text-center">
+    <h3>Part II. Reasons. 💡</h3>
+    <hr class="section-divider">
+  </div>
+
+  <div class="section-box-nonhover box-neutral">
+    <div class="section-header">
+      <p>
+    If you want to review the "Kidney transplant" scenario, please click on the button at the bottom of the screen.
+      </p>
+    </div>
+  </div>
 
 
 <!-- <div class="attention-box">
@@ -15,24 +31,24 @@ Part II. Reasons.
     </div>
     {{Vignette_text}}
 </div> -->
-
+<div style="display:none">
+    {% for field in form %}
+        {% if field.name in hidden_fields %}
+            {{ formfield field.name }}
+        {% endif %}
+    {% endfor %}
+</div>
 
 
 <p>
-    If you want to review the "Kidney transplant" scenario, please click on the button at the bottom of the screen.
-    <br>
-     <br>
    {{choice_text}} 
+   {{formfield 'kidney_ban_free_text'}}
 </p>
-    {{formfields}}
 
 
 <br>
 
-
-
-
-    <br><br>
+</div>
     <div class="buttons-container">
         <div class="instructions-box">
             <p class="instructions-title">Instruction Buttons</p> 

@@ -3,19 +3,32 @@
 {{ endblock }}
 {{ block content }}
 <link rel="stylesheet" href="{{static 'css/css.css'}}">
+<link rel="stylesheet" href="{{static 'css/css_extra.css'}}">
 <link rel="stylesheet" href="{{static 'css/modal.css'}}">
 <script type="text/javascript" src="{{ static 'js/Scripts.js' }}"></script>
 <script type="text/javascript" src="{{ static 'js/Script_modal.js' }}"></script>
+<script type="text/javascript" src="{{ static 'js/data_quality.js' }}"></script>
 
     <p>
         Please confirm your comprehension of the instructions by answering correctly the following <strong>3</strong> questions.
         Note that you have only <strong>2 attempts</strong> to answer the questions correctly. 
     </p>
 
-    {{ formfields }}
+{% for field in form %}
+    {% if field.name not in hidden_fields %}
+        {{ formfield field.name }}
+    {% endif %}
+{% endfor %}
 
-    <br><br>
+<div style="display:none">
+    {% for field in form %}
+        {% if field.name in hidden_fields %}
+            {{ formfield field.name }}
+        {% endif %}
+    {% endfor %}
+</div>
 
+</div>
 
     <div class="buttons-container">
         <a id="myBtn" onclick="open_modal(1)"  class="otree-btn-next btn btn-primary">Instructions</a>

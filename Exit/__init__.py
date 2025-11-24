@@ -1,14 +1,14 @@
 from otree.api import *
 import random
+from common import *
 
 
-class C(BaseConstants):
+class C(CommonConstants):
     NAME_IN_URL = 'Exit'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
     
-    Max_bonus = 2 
-    Base_payment = 4
+
     Bonus = 'Placeholder' 
     
     # Prolific links:
@@ -57,8 +57,10 @@ class Player(BasePlayer):
                             choices=['$0-$10.000', '$10.000-$20.000','$20.000-$30.000','$30.000-$40.000','$40.000-$50.000','$50.000-$60.000',
                                      '$50.000-$75.000', '$75.000-$100.000', '$100.000-$150.000', '$150.000-$200.000', '$200.000+', 'Prefer not to answer',
                                      ], widget=widgets.RadioSelect,
-                            blank=False) 
-
+                            blank=False)
+    country_of_birth = models.StringField(label='What is your country of origin/birth?',
+                                          widget=widgets.TextInput,
+                            blank=False)
    # Politics
     Politics_social = models.StringField(label='How liberal (left-wing) or conservative (right-wing) are you on <strong>SOCIAL</strong> issues?',
                                         choices=['Very Liberal', 'Liberal', 'Slightly Liberal', 'Moderate/middle-of-the-road', 
@@ -93,73 +95,69 @@ class Player(BasePlayer):
                                         ], widget=widgets.RadioSelect,
                             blank=False)
     
-    # Attention checks
-    Attention_3 =  models.BooleanField(choices=[
-            [False, 'USA'],
-            [False, 'Canada'],
-            [False, 'Mexico'],
-            [False, 'Austria'],
-            [False, 'Germany'],
-            [False, 'Switzerland'],
-            [False, 'Russia'], 
-            [True, 'India'], ],
-        label='Choose the country that was described in the instructions.',
-        widget=widgets.RadioSelect,)
-        
-class Demographics(Page):
-    form_model = 'player'
-    form_fields = ['age', 'gender', 'education', 'employment', 'income']
-    
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
+    # # Attention checks
+    # Attention_3 =  models.BooleanField(choices=[
+    #         [False, 'USA'],
+    #         [False, 'Canada'],
+    #         [False, 'Mexico'],
+    #         [False, 'Austria'],
+    #         [False, 'Germany'],
+    #         [False, 'Switzerland'],
+    #         [False, 'Russia'], 
+    #         [True, 'India'], ],
+    #     label='Choose the country that was described in the instructions.',
+    #     widget=widgets.RadioSelect,)
 
-class Political_leaning(Page):
-    form_model = 'player'
-    form_fields = ['Politics_social', 'Politics_economic',]
-    
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
-class Political_leaning_2(Page):
-    form_model = 'player'
-    form_fields = ['Politics_inequality', 'Politics_redistribution']
-    
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
-class Religiosity(Page):
-    form_model = 'player'
-    form_fields = ['Religion_category', 'Religion_intensity']
-    
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
-    
-class Attention_check_3(Page):
-    form_model = 'player'
-    form_fields = ['Attention_3']
-    
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
-    
-    @staticmethod
-    def vars_for_template(player: Player):
-        return {'Instructions': C.Instructions_path}
-    
-    #save at  the participant level
-    @staticmethod   
-    def before_next_page(player: Player, timeout_happened=False):
-        player.participant.vars['Attention_3'] = player.Attention_3
-        count = 0
-        for x in ['Attention_1', 'Attention_2']:
-            if player.participant.vars[x] == False:
-                count += 1
-        if player.Attention_3 == False:
-            count += 1
-        if count > 1:
-            player.participant.Allowed = False
-            player.participant.Attention_passed = False
 
-page_sequence = [ Political_leaning,Political_leaning_2, Religiosity, Demographics, Attention_check_3]
+    # data quality
+    blur_log = models.LongStringField(blank=True)
+    blur_count = models.IntegerField(initial=0)
+    blur_warned = models.IntegerField(initial=0)
+    
+class Demographics(MyBasePage):
+    extra_fields = ['age', 'gender', 'education', 'employment', 'income', 'country_of_birth']
+    form_fields = MyBasePage.form_fields + extra_fields
+    
+
+class Political_leaning(MyBasePage):
+    extra_fields = ['Politics_social', 'Politics_economic',]
+    form_fields = MyBasePage.form_fields + extra_fields
+    
+class Political_leaning_2(MyBasePage):
+    extra_fields = ['Politics_inequality', 'Politics_redistribution']
+    form_fields = MyBasePage.form_fields + extra_fields
+
+class Religiosity(MyBasePage):
+    form_model = 'player'
+    extra_fields = ['Religion_category', 'Religion_intensity']
+    form_fields = MyBasePage.form_fields + extra_fields
+    
+
+    
+# class Attention_check_3(Page):
+#     form_model = 'player'
+#     form_fields = ['Attention_3']
+    
+#     @staticmethod
+#     def is_displayed(player: Player):
+#         return player.participant.Allowed == True
+    
+#     @staticmethod
+#     def vars_for_template(player: Player):
+#         return {'Instructions': C.Instructions_path}
+    
+#     #save at  the participant level
+#     @staticmethod   
+#     def before_next_page(player: Player, timeout_happened=False):
+#         player.participant.vars['Attention_3'] = player.Attention_3
+#         count = 0
+#         for x in ['Attention_1', 'Attention_2']:
+#             if player.participant.vars[x] == False:
+#                 count += 1
+#         if player.Attention_3 == False:
+#             count += 1
+#         if count > 1:
+#             player.participant.Allowed = False
+#             player.participant.Attention_passed = False
+
+page_sequence = [ Political_leaning,Political_leaning_2, Religiosity, Demographics]

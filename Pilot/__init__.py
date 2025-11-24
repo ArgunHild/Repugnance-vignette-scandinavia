@@ -5,7 +5,7 @@ doc = '''
 Third app - Exit survey.
 '''
 
-class C(BaseConstants):
+class C(CommonConstants):
     NAME_IN_URL = 'Pilot'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1

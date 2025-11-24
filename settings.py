@@ -4,6 +4,10 @@ SESSION_CONFIGS = [
          app_sequence=['Introduction', 'Main_Part','Exit','Results'], 
          num_demo_participants=10,
          completionlink='https://app.prolific.com/submissions/complete?cc=CCNA4C97'),
+    dict(name='Exit',
+         app_sequence=['Exit','Results'], 
+         num_demo_participants=10,
+         completionlink='https://app.prolific.com/submissions/complete?cc=CCNA4C97'),
 ]
 
 # if you set a property in SESSION_CONFIG_DEFAULTS, it will be inherited by all configs
@@ -25,6 +29,7 @@ PARTICIPANT_FIELDS = [
     'Attention_1', 'Attention_2', 'Attention_3',
     'Attention_passed',
     'Treatment', 'Vignette_order',
+    'Blur_count', 'Blur_log', 'Blur_warned'
 ]
 SESSION_FIELDS = {
                     'Treatment_quotas':{} 

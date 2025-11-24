@@ -1,17 +1,28 @@
 {{ block title }}
-Scenario 4
 {{ endblock }}
 
 {{ block content }}
 <link rel="stylesheet" href="{{static 'css/css.css'}}">
+<link rel="stylesheet" href="{{static 'css/css_extra.css'}}">
 <link rel="stylesheet" href="{{static 'css/modal.css'}}">
 <script type="text/javascript" src="{{ static 'js/Scripts.js' }}"></script>
 <script type="text/javascript" src="{{ static 'js/Script_modal.js' }}"></script>
+<script type="text/javascript" src="{{ static 'js/data_quality.js' }}"></script>
 
 
-<p>
-    Please <strong>read carefully</strong> the following situation and <strong>evaluate</strong> it.
-</p>
+<div class="content-box box-info">
+  <div class="section-header text-center">
+    <h3>Scenario 4/6</h3>
+    <hr class="section-divider">
+  </div>
+
+  <div class="section-box-nonhover box-neutral">
+    <div class="section-header">
+      <p>
+Please <strong>read carefully</strong> the following situation and <strong>evaluate</strong> it.
+      </p>
+    </div>
+  </div>
 <div class="attention-box">
     <div style="text-align: center;">
         <h5>Background: {{vignette_name}}</h5>
@@ -69,7 +80,7 @@ Scenario 4
         {{ formfields }}
     </div>
 
-    <br><br>
+    
     <div class="buttons-container">
         <a id="myBtn" onclick="open_modal(1)"  class="otree-btn-next btn btn-primary">Instructions</a>
         <button type="button" onclick="next_button(attention_check = false, SOB=true)"  class="otree-btn-next btn btn-primary">Next</button>

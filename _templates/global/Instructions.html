@@ -1,7 +1,7 @@
 <script>
     function button_clicked() {
       console.log("button clicked")
-      alert('There are 9 questions with correct answers. One of these will be randomly chosen by the computer to determine your bonus.\n\n If your answer to the randomly chosen question is within 10% of the correct value, then you will earn the ${{C.Max_bonus}} bonus');
+      alert('There are 6 questions with correct answers. One of these will be randomly chosen by the computer to determine your bonus.\n\n If your answer to the randomly chosen question is within 10% of the correct value, then you will earn the ${{C.Max_bonus}} bonus');
       var element = document.getElementById("id_Payment_button");
       if (element) {
         element.value = "1";
@@ -16,52 +16,59 @@
   </style>
   
   
-  <div class="card bg-light m-3">
-    <div class="card-body">
-      <h3 class="center">Instructions</h3>
-      <br>
-      <p> 
-        Please read these instructions carefully.
-      </p>
+  <div class="content-box box-info">
+  <div class="section-header text-center">
+    <h3>📋 Study Instructions</h3>
+    <hr class="section-divider">
+  </div>
+
+  <div class="section-box box-neutral">
+    <div class="section-header">
+      <h4>📚 This study</h4>
+      <p>
       
       In this study, you will read descriptions of various situations. In each situation, a buyer and a seller are planning on engaging in an economic transaction 
       such as selling a specific good or a service.
       These transactions may not be taking place in your country but they do take place in other countries.
-    <br><br>
-    <h5 style="text-align: center; font-weight: bold;">
-      Your task
-    </h5>
-    This study has 2 parts. 
-    
-    <br><br>
-    <h6 style="font-weight: bold;">
-      Part I
-    </h6>     
-    You will be shown various transaction scenarios and answer questions about them.
-    <br><br>
+      </p>
+      <div class="text-center my-3">
+      </div>
+    </div>
+  </div>
 
+  <div class="section-box box-calm">
+    <div class="section-header">
+      <h4>▶️ The study has 2 parts. </h4>
+      <ul>
+        <li>Part I: You will be shown various transaction scenarios and answer questions about them.</li>
+        <li>Part II: One of the transaction scenarios will be shown to you again and you will answer more detailed questions about it.</li>
+      </ul>
+    </div>
+  </div>
 
-    <h6 style="font-weight: bold;">
-      Part II
-    </h6>
-    One of the transaction scenarios will be shown to you again and you will answer more detailed questions about it.
-
-    <br><br>
-    <h5 style="text-align: center; font-weight: bold;">
-      Your payment
-    </h5>
-    Your payment consists of two parts: A completion fee of {{C.Base_payment}}$ and a bonus payment of up to {{C.Max_bonus}}$. 
+  <div class="section-box box-warn">
+    <div class="section-header">
+      <h4>💰 How We Pay You</h4>
+      Your payment consists of two parts: A completion fee of ${{C.Base_payment_usd}} ({{C.Base_payment_eur}}EUR) and a bonus payment of up to ${{C.Max_bonus}}
+       ({{C.Max_bonus_eur}}EUR). 
     <br> <br>
     
     Some questions in this study relate to <strong>personal opinions</strong>, while some questions have <strong>an actual correct answer</strong>. 
     Your bonus payment depends on how well you perform in the questions with correct answers. 
     To maximize your bonus, you should try to answer these questions as accurately as possible. 
     (Optional: Click <button type='button' onclick="button_clicked()" class="btn btn-info btn-sm">Here</button> to see how exactly the bonus is determined)
-    
-<br><br>
-	  Note that these instructions will always be available to you at the bottom of the screen via the "Instructions" button.
-
-    <br><br>
-
-    </div>  
+    </div>
   </div>
+  
+  <div class="section-box box-warn">
+    <div class="section-header">
+     These instructions will always be available to you at the bottom via the "Instructions" button.
+
+    </div>
+  </div>
+
+
+
+
+
+</div>

@@ -1,18 +1,15 @@
 from otree.api import *
 import random
+from common import *
 
 
 
 
-class C(BaseConstants):
+class C(CommonConstants):
     NAME_IN_URL = 'Introduction'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
     
-    Max_bonus = 2 
-    Base_payment = 4 
-    
-    #TODO: do bonus calculation codes.
     
     # Prolific links:
     Completion_redirect = "https://app.prolific.com/submissions/complete?cc=CCNA4C97" 
@@ -31,7 +28,7 @@ class C(BaseConstants):
     }
     
     # there are 4 vignettes with 2 versions each vignette_inequality and vignette_equality
-    Vignette_labels = ['loan_shark', 'surrogate', 'queue_jump', 'prostitute', 'dwarf_tossing', 'waste_trade', 'coin_collector', 'apple_seller']
+    Vignette_labels = ['loan_shark', 'surrogate', 'prostitute', 'waste_trade', 'coin_collector',]
 
     
 class Subsession(BaseSubsession):
@@ -48,6 +45,14 @@ def creating_session(subsession):
         # people in v_1_first see the first version of the vignettes first.
 
     subsession.session.Treatment_quotas = C.quotas.copy()
+    
+    for player in subsession.get_players():
+        player.participant.Allowed = True
+        player.participant.Comprehension_passed = False 
+        player.participant.Attention_passed= True
+        player.participant.Blur_count= 0
+        player.participant.Blur_log= {}
+        player.participant.Blur_warned = 0
 
 class Group(BaseGroup):
     pass
@@ -66,9 +71,9 @@ class Player(BasePlayer):
     Comprehension_2 = models.BooleanField(initial=True) 
     
     Comprehension_question_1 = models.BooleanField(choices=[
-            [True,f'I will receive a fixed payment of {C.Base_payment} and a bonus payment that will be determined only by my answers in Part II.'], # Correct answer here
-            [False, f'I will receive a fixed payment of {C.Base_payment} and a bonus payment that will be determined by my answers in Part I and Part II.'],
-            [False, f'I will receive a fixed payment of {C.Base_payment} only. '],],
+            [True,f'I will receive a fixed payment of {C.Base_payment_usd} and a bonus payment that will be determined only by my answers in Part II.'], # Correct answer here
+            [False, f'I will receive a fixed payment of {C.Base_payment_usd} and a bonus payment that will be determined by my answers in Part I and Part II.'],
+            [False, f'I will receive a fixed payment of {C.Base_payment_usd} only. '],],
         label = 'How is your <strong>Payment</strong> determined?',
         widget=widgets.RadioSelect,)
         
@@ -104,6 +109,19 @@ class Player(BasePlayer):
         label='Choose the country that was described in the instructions.',
         widget=widgets.RadioSelect,)
     
+    # data quality
+    blur_log = models.LongStringField(blank=True)
+    blur_count = models.IntegerField(initial=0)
+    blur_warned = models.IntegerField(initial=0)
+    Promise = models.BooleanField(
+        choices=[
+            (True,  'I promise'),
+            (False, 'I cannot promise'),
+        ],
+        label='Do you <b>promise</b> to complete this study in one sitting and without clicking out of the browser window?',
+        widget=widgets.RadioSelect,
+    )
+    
 #%% Functions
 def treatment_assignment(player):
     session=player.subsession.session
@@ -133,39 +151,34 @@ def treatment_assignment(player):
             
 #%% PAGES
 # Consent, Demographics, Introduction, Comprehension checks and attention check 1
-class Consent(Page):   
+class Consent(Page):  
+    form_model = 'player'
+    form_fields = ['Promise',] 
+    
     @staticmethod
     def before_next_page(player: Player, timeout_happened=False):
         player.prolific_id = player.participant.label #save prolific id
         treatment_assignment(player) #assign treatment and update quotas 
-    
-
-class Instructions(Page):
-    form_model = 'player'
-    form_fields = ['Payment_button']
-    @staticmethod
-    def vars_for_template(self):
-        return {'Instructions': C.Instructions_path}
-    
-    @staticmethod   
-    def before_next_page(player: Player, timeout_happened=False):
         player.participant.vars['Allowed']=True
         
-class Honesty(Page):
-    form_model = 'player'
-    form_fields = ['Honesty']
-    @staticmethod
-    def vars_for_template(self):
-        return {'Instructions': C.Instructions_path}
+        
+
+class Instructions(MyBasePage):
+    form_fields = MyBasePage.form_fields + ['Payment_button']
+    
+    
 
         
-class Attention_1(Page):
+class Honesty(MyBasePage):
+    form_fields = MyBasePage.form_fields + ["Honesty"]
+    
+
+
+        
+class Attention_1(MyBasePage):
     form_model = 'player'
     form_fields = ['Attention_1']
     
-    @staticmethod
-    def vars_for_template(player: Player):
-        return {'Instructions': C.Instructions_path}
     
     @staticmethod
     def before_next_page(player: Player, timeout_happened=False):
@@ -176,7 +189,7 @@ class Attention_1(Page):
     
 
     
-# class Comprehension_check_1(Page):
+# class Comprehension_check_1(MyBasePage):
 #     form_model = 'player'
 #     form_fields = ['Comprehension_question_1', 'Comprehension_question_2', 'Comprehension_question_3']
     
@@ -210,7 +223,7 @@ class Attention_1(Page):
 #         else: 
 #             player.participant.vars['Allowed']=False
         
-# class Comprehension_check_2(Page):
+# class Comprehension_check_2(MyBasePage):
 #     form_model = 'player'
 #     form_fields = ['Comprehension_question_1', 'Comprehension_question_2', 'Comprehension_question_3']
     
@@ -244,5 +257,5 @@ class Attention_1(Page):
 
 
 
-page_sequence = [Consent, Instructions, Honesty, Attention_1,
+page_sequence = [Consent, Instructions,  Honesty, Attention_1,
                  ]

@@ -1,16 +1,15 @@
 from otree.api import *
+from common import *
 
 
 doc = """
 Your app description
 """
-class C(BaseConstants):
+class C(CommonConstants):
     NAME_IN_URL = 'Results'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
-    
-    Max_bonus = 2 
-    Base_payment = 4 
+
     
     # Prolific links, gotten from the study page on prolific
     Completion_redirect = "https://app.prolific.com/submissions/complete?cc=CCNA4C97" 

@@ -1,6 +1,8 @@
 from otree.api import *
 import random
 import numpy as np
+from common import *
+
 #import all functions from vignettes.py 
 
 doc = '''
@@ -10,7 +12,7 @@ This is the main survey app. It contains
 - You can additionally calculate payoffs and save them at a participant field.
 '''
 
-class C(BaseConstants):
+class C(CommonConstants):
     NAME_IN_URL = 'Scenarios'
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
@@ -18,9 +20,7 @@ class C(BaseConstants):
     Instructions_path = "_templates/global/Instructions.html"
     Quit_study_text_path = "_templates/global/Quit_study_text.html"
     
-    Max_bonus = 2 
-    Base_payment = 4
-    Bonus = 'Placeholder' 
+
     
     all_vignettes = ['loan_shark', 'kidney', 'surrogate', 'queue_jump', 'prostitute', 'dwarf_tossing', 'waste_trade', 'coin_collector', 'apple_seller']
     
@@ -30,10 +30,10 @@ class C(BaseConstants):
     surrogate_picture = "https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/Surrogacy.png"
     queue_jump_picture = "https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/queue_jump.jpg"
     prostitute_picture = ''#"https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/Surrogacy.png?token=GHSAT0AAAAAAC3RHEJI55UNQG6IA3KK5O56Z3CUSXQ"
-    dwarf_tossing_picture = ''#"https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/Surrogacy.png?token=GHSAT0AAAAAAC3RHEJI55UNQG6IA3KK5O56Z3CUSXQ"
+    # dwarf_tossing_picture = ''#"https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/Surrogacy.png?token=GHSAT0AAAAAAC3RHEJI55UNQG6IA3KK5O56Z3CUSXQ"
     waste_trade_picture = "https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/waste_trade.jpg"
     coin_collector_picture = "https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/coin_seller.png"
-    apple_seller_picture = "https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/apple_seller.jpg"
+    # apple_seller_picture = "https://raw.githubusercontent.com/argunaman2022/Repugnance-vignette/refs/heads/master/_static/pictures/apple_seller.jpg"
     
     
     # slider labels    
@@ -56,6 +56,7 @@ class C(BaseConstants):
     Please move all the sliders below all the way to the right and continue.
     '''
     
+
 class Subsession(BaseSubsession):
     pass
 
@@ -76,15 +77,15 @@ class Player(BasePlayer):
     surrogate_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
                                                        choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     surrogate_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
-    queue_jump_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
-                                                       choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
-    queue_jump_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
+    # queue_jump_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
+    #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
+    # queue_jump_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
     prostitute_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
                                                        choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     prostitute_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
-    dwarf_tossing_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
-                                                       choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
-    dwarf_tossing_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
+    # dwarf_tossing_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
+    #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
+    # dwarf_tossing_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
     waste_trade_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
                                                        choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     waste_trade_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
@@ -94,9 +95,9 @@ class Player(BasePlayer):
     loan_shark_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
                                                        choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     loan_shark_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban
-    apple_seller_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
-                                                       choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
-    apple_seller_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban     
+    # apple_seller_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
+    #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
+    # apple_seller_beliefs = models.FloatField(blank=True) #1 yes/ban 0 no/dont ban     
     
     # Open question why did you choose prevent/not prevent
     kidney_ban_free_text = models.LongStringField(blank=False, label='',)
@@ -131,22 +132,29 @@ class Player(BasePlayer):
     # scenario_rich_2_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
     #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     
-    scenario_equality_1_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
-                                                       choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
-    scenario_equality_2_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
-                                                       choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
+    # scenario_equality_1_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
+    #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
+    # scenario_equality_2_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
+    #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     
     scenario_price_1_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
                                                        choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     scenario_price_2_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
                                                        choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
     
-    scenario_donation_1_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
-                                                       choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
-    scenario_donation_2_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
-                                                       choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
-    scenario_donation_1_realism = models.FloatField(min=-10)
-    scenario_donation_2_realism = models.FloatField(min=-10)
+    # scenario_donation_1_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
+    #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
+    # scenario_donation_2_ban = models.StringField(label='<strong>In your opinion, should society prevent this transaction?</strong>',
+    #                                                    choices=['Yes','No'], widget=widgets.RadioSelectHorizontal ) #1 yes/ban 0 no/dont ban
+    # scenario_donation_1_realism = models.FloatField(min=-10)
+    # scenario_donation_2_realism = models.FloatField(min=-10)
+    
+    
+    # data quality
+    blur_log = models.LongStringField(blank=True)
+    blur_count = models.IntegerField(initial=0)
+    blur_warned = models.IntegerField(initial=0)
+    
 #%%      Functions
 def draw_and_round(lower, upper):
     number = random.uniform(lower, upper)
@@ -391,7 +399,7 @@ def return_vignette(vignette, treatment, income_seller=False, income_buyer=False
             </div>
             Country A is a medium-sized nation with an average annual income of ${income_seller} per person.
             Country B is a medium-sized country with an average annual income of ${income_buyer} per person.
-            Country B generates a substantial volume of consumer-product waste. 
+            Country A generates a substantial volume of consumer-product waste. 
             Country B and Country A come to the following agreement: Country A will pay Country B to take some of its hazardous waste for disposal and recycling.
         </div>
         '''
@@ -514,18 +522,19 @@ def get_form_fields_userdef(player, Page_number,): # sob=False):
   
 #%% 
 # Pages
-class Attention_check_2(Page):         
-    form_model = 'player'
-    form_fields = [ 'attention_check_ban', 'attention_check_beliefs']
-    
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
+class Attention_check_2(MyBasePage):         
+    form_fields = MyBasePage.form_fields + [ 'attention_check_ban', 'attention_check_beliefs']
 
     @staticmethod
     def vars_for_template(player: Player):
-        return variables_for_template(player, 0, Attention_check=True)
+        variables = MyBasePage.vars_for_template(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
+        new_vars = variables_for_template(player, 0, Attention_check=True)
     
+        return {**variables, **new_vars} 
+
+    @staticmethod
     def before_next_page(player: Player, timeout_happened=False):
         if not (player.attention_check_ban == 'Yes' and player.attention_check_beliefs == 73):
             Attention_2 = False
@@ -543,24 +552,33 @@ class Attention_check_2(Page):
         return dict(vignette='attention_check')
     
   
-class BasePage(Page):
-    form_model = 'player'
-
+class BasePage(MyBasePage):
     @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
-
-    @staticmethod
-    def get_form_fields(player, number,):
-        return get_form_fields_userdef(player, number)
+    def get_form_fields(player, number):
+        return (
+            MyBasePage.form_fields
+            + get_form_fields_userdef(player, number)
+        )
 
     @staticmethod
     def vars_for_template(player: Player, number):
-        return variables_for_template(player, number)
+        variables = MyBasePage.vars_for_template(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
+        new_vars = variables_for_template(player, number)
+    
+        return {**variables, **new_vars} 
 
     @staticmethod
     def js_vars(player: Player, number):
-        return dict(vignette=player.participant.Vignette_order[number])
+        variables = MyBasePage.js_vars(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
+        new_vars = dict(vignette=player.participant.Vignette_order[number])
+    
+        return {**variables, **new_vars} 
+
+
 
     @staticmethod    
     def error_message(player, values):
@@ -573,7 +591,7 @@ class BasePage(Page):
 # Dynamically create main and `_sob` pages
 def create_pages():
     pages = []
-    for i in range(9):  # Adjust the range as needed
+    for i in range(6):  # Adjust the range as needed
         # Main page
         main_page_attrs = {
             'number': i,
@@ -602,21 +620,18 @@ def create_pages():
 generated_pages = create_pages()
 
 
-class PartII_instructions(Page):
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
+class PartII_instructions(MyBasePage):
+    pass
 
-class ReasonsPrevent(Page):
-    form_model = 'player'
-    form_fields = ['kidney_ban_free_text']
-    
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
+
+class ReasonsPrevent(MyBasePage):
+    form_fields = MyBasePage.form_fields + [ 'kidney_ban_free_text']
+      
     
     @staticmethod
     def vars_for_template(player: Player):
+        variables = MyBasePage.vars_for_template(player)
+        
         current_vignette = 'kidney'
         
         label = current_vignette+'_'+player.participant.Treatment
@@ -630,7 +645,7 @@ class ReasonsPrevent(Page):
         choice_text = f'In the "Kidney transaction" scenario, you said that you think the society {choice_text_part} Sam from selling his kidney to Bob. Please write 1 or 2 sentences explaining why you think so.'
     
 
-        return {'Instructions': C.Instructions_path,
+        new_vars = {'Instructions': C.Instructions_path,
                 'Vignette': current_vignette,
                 'Vignette_text': vignette_text,
                 'vignette_name': vignette_name,
@@ -638,19 +653,23 @@ class ReasonsPrevent(Page):
                 'choice_text': choice_text
                 }
     
-
-class Page_moral(Page):
-    form_model = 'player'
-    form_fields = ['kidney_exploit', 'kidney_autonomy', 'kidney_coercion', 'kidney_fairA', 'kidney_dignity', 'kidney_harm']
-   
+        return {**variables, **new_vars} 
     
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
+    
+
+        
+    
+
+class Page_moral(MyBasePage):
+    form_fields = MyBasePage.form_fields + ['kidney_exploit', 'kidney_autonomy', 'kidney_coercion', 'kidney_fairA', 'kidney_dignity', 'kidney_harm']
 
 
+
     @staticmethod
-    def vars_for_template(player: Player):
+    def vars_for_template(player: Player,):
+        variables = MyBasePage.vars_for_template(player)
+
+
         current_vignette = 'kidney'
         
         label = current_vignette+'_'+player.participant.Treatment
@@ -664,37 +683,56 @@ class Page_moral(Page):
         'harm': C.Slider_label_harm,
         }
       
-        return {'Instructions': C.Instructions_path,
+        new_vars = {'Instructions': C.Instructions_path,
                 'Vignette': current_vignette,
                 'Vignette_text': vignette_text,
                 'vignette_name': vignette_name,
                 'label': label,
                 'Slider_labels': labels_for_sliders,
                 }
+    
+
+    
+        return {**variables, **new_vars} 
 
 
     @staticmethod
     def js_vars(player: Player):
-        return dict(vignette='kidney')
+        variables = MyBasePage.js_vars(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
+        new_vars = dict(vignette='kidney')
+    
+        return {**variables, **new_vars} 
 
 
 #%%  Table parts
 
 'base page'
-class BasePage_Table(Page):
-    form_model = 'player'
-    form_fields = []
+class BasePage_Table(MyBasePage):
+    form_fields = MyBasePage.form_fields 
+
     
     @staticmethod
     def is_displayed(player: Player):
         return player.participant.Allowed == True
 
-    @staticmethod
-    def js_vars(player: Player):
-        return dict(vignette='kidney')
 
     @staticmethod
+    def js_vars(player: Player):
+        variables = MyBasePage.js_vars(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
+        new_vars = dict(vignette='kidney')
+    
+        return {**variables, **new_vars} 
+
+    
+    @staticmethod
     def vars_for_template(player: Player):
+        variables = MyBasePage.vars_for_template(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
         current_vignette = 'kidney'
         
         label = current_vignette+'_'+player.participant.Treatment
@@ -703,27 +741,39 @@ class BasePage_Table(Page):
         'health': C.Slider_label_health, 
         }
       
-        return {'Instructions': C.Instructions_path,
+        new_vars = {'Instructions': C.Instructions_path,
                 'Vignette': current_vignette,
                 'Vignette_text': vignette_text,
                 'vignette_name': vignette_name,
                 'label': label,
                 'Slider_labels': labels_for_sliders,
                 }
-class BasePage_Table_2(Page):
-    form_model = 'player'
-    form_fields = []
     
-    @staticmethod
-    def is_displayed(player: Player):
-        return player.participant.Allowed == True
+        return {**variables, **new_vars} 
+
+class BasePage_Table_2(MyBasePage):
+    form_fields = MyBasePage.form_fields 
+
+    
+
+
 
     @staticmethod
     def js_vars(player: Player):
-        return dict(vignette='kidney')
+        variables = MyBasePage.js_vars(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
+        new_vars = dict(vignette='kidney')
+    
+        return {**variables, **new_vars}
+
+
 
     @staticmethod
     def vars_for_template(player: Player):
+        variables = MyBasePage.vars_for_template(player)
+
+        # return variables_for_template(player, 0, Attention_check=True) and update variables
         current_vignette = 'kidney_2'
         
         label = current_vignette+'_'+player.participant.Treatment
@@ -732,7 +782,7 @@ class BasePage_Table_2(Page):
         'health': C.Slider_label_health, 
         }
       
-        return {'Instructions': C.Instructions_path,
+        new_vars = {'Instructions': C.Instructions_path,
                 'Vignette': current_vignette,
                 'Vignette_text': vignette_text,
                 'Vignette_text_inequality': vignette_text,
@@ -740,6 +790,9 @@ class BasePage_Table_2(Page):
                 'label': label,
                 'Slider_labels': labels_for_sliders,
                 }
+        return {**variables, **new_vars} 
+
+
         
 class Page11_imagined(BasePage_Table):
     extra_fields = ['kidney_imagined_health','kidney_imagined_price'] 
@@ -758,18 +811,18 @@ class Part_IV_table_2(BasePage_Table_2):
     extra_fields = ['scenario_rich_1_ban',]
     form_fields = BasePage_Table.form_fields + extra_fields
     
-class Part_IV_table_3(BasePage_Table_2):
-    extra_fields = ['scenario_equality_1_ban', 'scenario_equality_2_ban']
-    form_fields = BasePage_Table.form_fields + extra_fields
+# class Part_IV_table_3(BasePage_Table_2):
+#     extra_fields = ['scenario_equality_1_ban', 'scenario_equality_2_ban']
+#     form_fields = BasePage_Table.form_fields + extra_fields
 
 class Part_IV_table_4(BasePage_Table):
     extra_fields = ['scenario_price_1_ban', 'scenario_price_2_ban']
     form_fields = BasePage_Table.form_fields + extra_fields
-class Part_IV_table_5(BasePage_Table):
-    extra_fields = ['scenario_donation_1_ban', 'scenario_donation_2_ban', 
-                    'scenario_donation_1_realism', 'scenario_donation_2_realism']
-    form_fields = BasePage_Table.form_fields + extra_fields
+# class Part_IV_table_5(BasePage_Table):
+#     extra_fields = ['scenario_donation_1_ban', 'scenario_donation_2_ban', 
+#                     'scenario_donation_1_realism', 'scenario_donation_2_realism']
+#     form_fields = BasePage_Table.form_fields + extra_fields
 
 page_sequence =  generated_pages + [Attention_check_2,PartII_instructions, ReasonsPrevent,
                                     Page_moral, 
-                                    Page11_imagined, Part_IV_table_1, Part_IV_table_2, Part_IV_table_3, Part_IV_table_4, Part_IV_table_5]
+                                    Page11_imagined, Part_IV_table_1, Part_IV_table_2, Part_IV_table_4]

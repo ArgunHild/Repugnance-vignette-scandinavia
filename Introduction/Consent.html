@@ -1,57 +1,48 @@
 {{ block title }}
-    Welcome!
 {{ endblock }}
-{{ block content }}
 
+{{ block content }}
 <link rel="stylesheet" href="{{static 'css/css.css'}}">
+<link rel="stylesheet" href="{{static 'css/css_extra.css'}}">
 <link rel="stylesheet" href="{{static 'css/modal.css'}}">
-<script type="text/javascript" src="{{ static 'js/Scripts.js' }}"></script>
 <script type="text/javascript" src="{{ static 'js/Script_modal.js' }}"></script>
 
 
-<p>
-    <!-- Today, we invite you to participate in a <strong>short study</strong> that aims at understanding <strong>how various transaction situations are interpreted.</strong>  -->
-    This is a research study run by the Department of Economics of the University of Mannheim, Germany.
-    
-    <!-- <br><br>
-    Participation will take approximately <strong>10 minutes</strong>.
-    You will be asked to provide <strong>your basic demographic information</strong> and answer questions about <strong>various transaction situations</strong>.
-    Your participation is voluntary, you may skip any questions you do not wish to answer, 
-    and you may withdraw from the survey at any time without any consequences.
-     -->    
-     
-     <br><br>
-     Please complete this study in one sitting, concentrated and on your own.
-     <strong>We reserve the right</strong> to exclude participants from the experiment who do not complete the study carefully. 
-     <br><br>
-     The collected data will be anonymized and exclusively used for research purposes.
-    By proceeding with this study,
-     you indicate that you have <strong>read and understood the information provided above and agree to participate in this study</strong>.
-</p>
+<div class="content-box box-info">
+  <div class="section-header text-center">
+    <h3>📝 Consent Form</h3>
+    <hr class="section-divider">
+  </div>
 
+  <div class="section-box-nonhover box-neutral">
+    <div class="section-header">
+      <p>
+        This is a research study run by the Department of Economics  
+        at the University of Mannheim, Germany.
+         All data will be anonymized and used only for research.  
+        
+         <br><br>
 
-<!--  
-<p>
-Welcome and thank you for your participation in this study. <br>
-As part of a research project by the University of Mannheim, Germany and the Leibniz Centre for European Economic Research in Mannheim, Germany, 
-we are interested in your opinions on certain economic transactions.
-
-<br><br>
-Throughout the study, we are interested in your spontaneous assessments and opinions. 
-You can help us by providing answers even if you may feel uncertain about specific questions. 
-Your responses will be treated with absolute confidentiality. 
-The data will be anonymized which implies that no conclusions about individuals can be drawn from this survey. 
-Moreover, the responses will be used exclusively for research purposes and not shared with third parties. 
-<br><br>
- -->
+         This study includes a bonus payment. 
+         <br>
+         <strong>Please complete this study in one sitting without switching tabs or browsers.</strong>
+          Otherwise, we may not be able to pay you your bonus.
+      </p>
+      
+    </div>
+  </div>
+   <div class="section-box-nonhover box-warn">
+    <div class="section-header">
+      {{ formfield 'Promise' }}
+    </div>
+  </div>
 
 
 
-<div class="buttons-container">
-
-    <button id="NextButton" class="otree-btn-next btn btn-primary">Next</button>
 </div>
 
-
-
+  <div class="buttons-container" style="justify-content: center;">
+    <button id="NextButton" class="otree-btn-next btn btn-primary">Next</button>
+  </div>
+</div>
 {{ endblock }}

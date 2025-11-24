@@ -1,21 +1,31 @@
 {{ block title }}
- Part II.Imagined health and price (Page 2/7)
 {{ endblock }}
 
 {{ block content }}
 <link rel="stylesheet" href="{{static 'css/css.css'}}">
+<link rel="stylesheet" href="{{static 'css/css_extra.css'}}">
 <link rel="stylesheet" href="{{static 'css/modal.css'}}">
 <script type="text/javascript" src="{{ static 'js/Scripts.js' }}"></script>
 <script type="text/javascript" src="{{ static 'js/Script_modal.js' }}"></script>
+<script type="text/javascript" src="{{ static 'js/data_quality.js' }}"></script>
 
+<div class="content-box box-info">
+  <div class="section-header text-center">
+    <h3>Part II. Imagined health and price (Page 2/5) 🩺💰</h3>
+    <hr class="section-divider">
+    
+  </div>
 
-<p>
+  <div class="section-box-nonhover box-neutral">
+    <div class="section-header">
+      <p>
     If you want to review the "Kidney transplant" scenario, please click on the button at the bottom of the screen.
-</p>
+      </p>
+    </div>
+  </div>
 
-<br><br>
 
-<br>
+
 <div id="alert-move-sliders_2" class="alert-move-sliders" style="display: none;">
     Please enter only a number larger than 0, for example 1000. Do not include any characters ($, €, etc.) or letters.
 </div>
@@ -36,6 +46,14 @@
 
 
 
+
+<div style="display:none">
+    {% for field in form %}
+        {% if field.name in hidden_fields %}
+            {{ formfield field.name }}
+        {% endif %}
+    {% endfor %}
+</div>
 
 
 
@@ -60,10 +78,7 @@
 
     
 
-
-    <br><br>
-
-    <br><br>
+</div>
     <div class="buttons-container">
         <div class="instructions-box">
             <p class="instructions-title">Instruction Buttons</p> 

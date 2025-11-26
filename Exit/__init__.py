@@ -76,12 +76,12 @@ class Player(BasePlayer):
                             blank=False)
 
     Politics_inequality = models.StringField(label='To what extent do you agree that <strong>income inequality</strong> is an important social issue?',
-                                          choices=['Strongly agree','Somewhat agree', 'Moderately agree', 'Neutral', 'Moderately disagree','Somewhat agree', "Strongly disagree"
+                                          choices=['Strongly agree','Somewhat agree', 'Moderately agree', 'Neutral', 'Moderately disagree','Somewhat disagree', "Strongly disagree", "Don't know"
                                         ], widget=widgets.RadioSelect,
                             blank=False) 
     
     Politics_redistribution = models.StringField(label='To what extent do you agree that <strong>there should be more redistribution?</strong>',
-                                          choices=["Don't know what 'redistribution' means", 'Strongly agree','Somewhat agree', 'Moderately agree', 'Neutral', 'Moderately disagree','Somewhat agree', "Strongly disagree", 
+                                          choices=['Strongly agree','Somewhat agree', 'Moderately agree', 'Neutral', 'Moderately disagree','Somewhat disagree', "Strongly disagree", "Don't know"
                                         ], widget=widgets.RadioSelect,
                             blank=False) 
     
